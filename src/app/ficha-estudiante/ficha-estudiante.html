@@ -1,0 +1,103 @@
+<div style="font-family: Arial, sans-serif; padding: 20px; max-width: 600px;">
+  <h2>🎓 Ficha Interactiva del Estudiante Unipaz</h2>
+
+  <div style="margin-bottom: 15px;">
+    <label>Nombre completo:</label><br>
+    <input
+      type="text"
+      [(ngModel)]="nombre"
+      placeholder="Ej. Juan Pérez"
+      style="width: 100%; padding: 5px;"
+    >
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <label>Código estudiantil:</label><br>
+    <input type="number" [(ngModel)]="codigo" style="width: 100%; padding: 5px;">
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <label>Programa académico:</label><br>
+    <select [(ngModel)]="programa" style="width: 100%; padding: 5px;">
+      <option value="">Seleccione...</option>
+      <option value="PBC">PBC</option>
+      <option value="Ing. Informática">Ing. Informática</option>
+      <option value="Ing. Ambiental">Ing. Ambiental</option>
+      <option value="Derecho">Derecho</option>
+    </select>
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <label>Semestre ({{ semestre }}):</label><br>
+    <input type="range" min="1" max="10" [(ngModel)]="semestre" style="width: 100%;">
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <label>Correo:</label><br>
+    <input
+      type="email"
+      [(ngModel)]="correo"
+      placeholder="usuario@unipaz.edu.co"
+      style="width: 100%; padding: 5px;"
+    >
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <label>
+      <input type="checkbox" [(ngModel)]="tieneBeca"> ¿Tiene Beca Icetex?
+    </label>
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <label>Color favorito:</label><br>
+    <input type="color" [(ngModel)]="colorFavorito">
+  </div>
+
+  <button
+    (click)="guardar()"
+    [disabled]="!nombre || !correo"
+    style="margin-right: 10px; padding: 10px 20px; cursor: pointer;"
+  >
+    💾 Guardar
+  </button>
+  <button (click)="limpiar()" style="padding: 10px 20px; cursor: pointer;">
+    🗑️ Limpiar
+  </button>
+
+  <hr style="margin: 30px 0;">
+
+  <h2>Vista Previa</h2>
+
+  @if (nombre) {
+    <div
+      [style.backgroundColor]="colorFavorito"
+      style="
+        padding: 20px;
+        border-radius: 8px;
+        color: white;
+        text-shadow: 1px 1px 2px black;
+      "
+    >
+      <p style="font-size: 1.2em;"><strong>Hola, {{ nombre }},</strong></p>
+      <p>Estudiante de {{ programa || '...' }} — Unipaz</p>
+      <p>Código: {{ codigo }} | Semestre: {{ semestre }}°</p>
+
+      <p>
+        Correo: {{ correo }}
+        <span>{{ correoValido() ? '✅ (Válido)' : '❌ (No institucional)' }}</span>
+      </p>
+
+      <p>¿Becado?: {{ tieneBeca ? 'Sí' : 'No' }}</p>
+
+      <br>
+      <div style="background: rgba(255, 255, 255, 0.2); padding: 10px; border-radius: 5px;">
+        <p style="margin: 0;"><em>Estado: {{ estadoMensaje() }}</em></p>
+        <p style="margin: 0;"><em>Veces guardado: {{ contadorGuardados() }}</em></p>
+      </div>
+    </div>
+  } @else {
+    <p style="color: gray; font-style: italic;">
+      Escribe tu nombre arriba para ver la ficha mágica...
+    </p>
+  }
+</div>

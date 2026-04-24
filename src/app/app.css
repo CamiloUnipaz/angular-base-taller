@@ -1,0 +1,10 @@
+<img [src]="logoUrl()" [alt]="'Logo de ' + title()" width="120">
+
+<button [disabled]="deshabilitado()">
+  Este botón está {{ deshabilitado() ? 'bloqueado' : 'activo' }}
+</button>
+
+<div [style.color]="deshabilitado() ? 'gray' : 'green'"
+     [class.activo]="!deshabilitado()">
+  Estado visual dinámico
+</div>

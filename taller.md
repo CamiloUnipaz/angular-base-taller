@@ -1,11 +1,11 @@
 # Taller 01 — String Interpolation y Data Binding en Angular 21
 
 > **Institución:** Instituto Universitario de la Paz (Unipaz)
-> **Programa / Asignatura:** Programación Básica en Cliente — PBC Nivel 1
+> **Programa / Asignatura:** Programación Basada en Componentes — PBC Nivel 1
 > **Tecnología:** Angular `21.2.7` (standalone components, signals, nuevo control flow `@for` / `@if`)
 > **Duración estimada:** 2 sesiones (≈ 4 horas)
 > **Modalidad:** Práctico guiado + entrega individual vía Pull Request
-> **Autor docente:** _ing. Alfonso Chermes_
+> **Autor docente:** *ing. Alfonso hermes*
 
 ---
 
@@ -36,14 +36,17 @@ Con Angular, la plantilla **se actualiza sola** cuando los datos cambian. Esa "m
 
 Angular define **4 tipos de Data Binding** según la **dirección del flujo de datos**:
 
-| Tipo                     | Sintaxis                     | Dirección                         | Ejemplo                        |
-| ------------------------ | ---------------------------- | --------------------------------- | ------------------------------ |
-| **Interpolation**        | `{{ expresion }}`            | Componente → Vista (solo texto)   | `<h1>{{ titulo }}</h1>`        |
-| **Property Binding**     | `[propiedad]="expresion"`    | Componente → Vista (propiedades)  | `<img [src]="urlImagen">`      |
-| **Event Binding**        | `(evento)="manejador()"`     | Vista → Componente                | `<button (click)="saludar()">` |
-| **Two-Way Binding**      | `[(ngModel)]="variable"`     | Componente ⇄ Vista (bidireccional)| `<input [(ngModel)]="nombre">` |
+
+| Tipo                 | Sintaxis                  | Dirección                          | Ejemplo                        |
+| -------------------- | ------------------------- | ---------------------------------- | ------------------------------ |
+| **Interpolation**    | `{{ expresion }}`         | Componente → Vista (solo texto)    | `<h1>{{ titulo }}</h1>`        |
+| **Property Binding** | `[propiedad]="expresion"` | Componente → Vista (propiedades)   | `<img [src]="urlImagen">`      |
+| **Event Binding**    | `(evento)="manejador()"`  | Vista → Componente                 | `<button (click)="saludar()">` |
+| **Two-Way Binding**  | `[(ngModel)]="variable"`  | Componente ⇄ Vista (bidireccional) | `<input [(ngModel)]="nombre">` |
+
 
 > 💡 **Regla nemotécnica de los corchetes:**
+>
 > - `[ ]` → **entra** dato al elemento (propiedad).
 > - `( )` → **sale** evento del elemento.
 > - `[( )]` → **"caja de banana"**, entra y sale (bidireccional).
@@ -63,6 +66,7 @@ La **interpolación de cadenas** usa la sintaxis de **dobles llaves** `{{ }}` (l
 **¿Qué puede ir dentro de `{{ }}`?**
 
 ✅ **SÍ se permite:**
+
 - Variables del componente: `{{ nombre }}`
 - Propiedades/objetos: `{{ usuario.email }}`
 - Llamadas a funciones puras: `{{ calcularTotal() }}`
@@ -70,9 +74,10 @@ La **interpolación de cadenas** usa la sintaxis de **dobles llaves** `{{ }}` (l
 - Operaciones simples: `{{ precio * cantidad }}`
 - Operador ternario: `{{ edad >= 18 ? 'Mayor' : 'Menor' }}`
 - Concatenación: `{{ 'Hola, ' + nombre }}`
-- Template literals: `{{ \`Hola ${nombre}\` }}`
+- Template literals: `{{ \`Hola ${nombre} }}`
 
 ❌ **NO se permite:**
+
 - Asignaciones: `{{ x = 5 }}` 🚫
 - Operadores `++` / `--`: `{{ contador++ }}` 🚫
 - `new`, `typeof`, `instanceof` 🚫
@@ -118,7 +123,7 @@ Escucha un **evento del DOM** (o uno personalizado) y ejecuta un método del com
 <form (submit)="guardar($event)">...</form>
 ```
 
-La variable especial **`$event`** contiene el objeto del evento nativo del navegador.
+La variable especial `**$event**` contiene el objeto del evento nativo del navegador.
 
 ---
 
@@ -271,16 +276,7 @@ protected readonly deshabilitado = signal(true);
 En la plantilla:
 
 ```html
-<img [src]="logoUrl()" [alt]="'Logo de ' + title()" width="120">
-
-<button [disabled]="deshabilitado()">
-  Este botón está {{ deshabilitado() ? 'bloqueado' : 'activo' }}
-</button>
-
-<div [style.color]="deshabilitado() ? 'gray' : 'green'"
-     [class.activo]="!deshabilitado()">
-  Estado visual dinámico
-</div>
+it
 ```
 
 ✅ **Comprobación:** la imagen debe cargar y el botón debe verse deshabilitado.
@@ -331,7 +327,7 @@ En la plantilla:
 
 Para usar `[(ngModel)]` debemos importar `FormsModule` en el componente standalone.
 
-**`src/app/app.ts`:**
+`**src/app/app.ts`:**
 
 ```typescript
 import { Component, signal } from '@angular/core';
@@ -350,7 +346,7 @@ export class App {
 }
 ```
 
-**`src/app/app.html`:**
+`**src/app/app.html`:**
 
 ```html
 <section>
@@ -408,33 +404,35 @@ Vas a construir una **"Ficha Interactiva del Estudiante Unipaz"** dentro de este
 
 La ficha debe contener un formulario con los siguientes campos enlazados con `[(ngModel)]`:
 
-| Campo              | Tipo de input            | Variable sugerida     |
-| ------------------ | ------------------------ | --------------------- |
-| Nombre completo    | `text`                   | `nombre`              |
-| Código estudiantil | `number`                 | `codigo`              |
-| Programa académico | `select` (PBC, Ing. Sistemas, Ing. Ambiental, Derecho) | `programa` |
-| Semestre (1-10)    | `range` o `number`       | `semestre`            |
-| Correo             | `email`                  | `correo`              |
-| ¿Beca Icetex?      | `checkbox`               | `tieneBeca`           |
-| Color favorito     | `color`                  | `colorFavorito`       |
+
+| Campo              | Tipo de input                                             | Variable sugerida |
+| ------------------ | --------------------------------------------------------- | ----------------- |
+| Nombre completo    | `text`                                                    | `nombre`          |
+| Código estudiantil | `number`                                                  | `codigo`          |
+| Programa académico | `select` (PBC, Ing. Informática, Ing. Ambiental, Derecho) | `programa`        |
+| Semestre (1-10)    | `range` o `number`                                        | `semestre`        |
+| Correo             | `email`                                                   | `correo`          |
+| ¿Beca Icetex?      | `checkbox`                                                | `tieneBeca`       |
+| Color favorito     | `color`                                                   | `colorFavorito`   |
+
 
 Y debe mostrar en tiempo real (sección **"Vista Previa"**):
 
 1. **Interpolation:** un saludo tipo `"Hola, {{ nombre }}, estudiante de {{ programa }} — Unipaz"`.
 2. **Property Binding:**
-   - Un `<div>` cuyo `[style.backgroundColor]` sea el color favorito del usuario.
-   - Un `[class.semestre-avanzado]="semestre >= 7"` que cambie el estilo si está en semestres superiores.
-   - Un botón **"Guardar"** con `[disabled]` que se active solo cuando **nombre y correo** tengan valor.
+  - Un `<div>` cuyo `[style.backgroundColor]` sea el color favorito del usuario.
+  - Un `[class.semestre-avanzado]="semestre >= 7"` que cambie el estilo si está en semestres superiores.
+  - Un botón **"Guardar"** con `[disabled]` que se active solo cuando **nombre y correo** tengan valor.
 3. **Event Binding:**
-   - Un botón `(click)="guardar()"` que muestre con `console.log` o `alert` los datos capturados.
-   - Un botón `(click)="limpiar()"` que reinicie todos los campos.
-   - Un contador de veces que se ha pulsado "Guardar".
+  - Un botón `(click)="guardar()"` que muestre con `console.log` o `alert` los datos capturados.
+  - Un botón `(click)="limpiar()"` que reinicie todos los campos.
+  - Un contador de veces que se ha pulsado "Guardar".
 4. **Signals:**
-   - El contador de guardados debe ser un `signal<number>`.
-   - Debe existir al menos un `signal` con un mensaje de estado (ej: `"Sin guardar"` / `"Guardado ✓"`).
+  - El contador de guardados debe ser un `signal<number>`.
+  - Debe existir al menos un `signal` con un mensaje de estado (ej: `"Sin guardar"` / `"Guardado ✓"`).
 5. **Bonus (opcional, +0.5):**
-   - Validar que el correo termine en `@unipaz.edu.co` usando una función llamada desde interpolation: `{{ correoValido() ? '✓' : '✗' }}`.
-   - Usar `@if` de Angular 21 para mostrar la Vista Previa solo cuando haya un nombre escrito.
+  - Validar que el correo termine en `@unipaz.edu.co` usando una función llamada desde interpolation: `{{ correoValido() ? '✓' : '✗' }}`.
+  - Usar `@if` de Angular 21 para mostrar la Vista Previa solo cuando haya un nombre escrito.
 
 ### 📁 Estructura sugerida
 
@@ -500,14 +498,14 @@ git push origin taller-01/<tu-codigo>-<tu-apellido>
 1. En GitHub, entra a tu fork.
 2. Aparecerá un banner **"Compare & pull request"** — haz clic.
 3. Asegúrate de que:
-   - **Base repository:** `<repo-del-docente>/angular-base` · **base:** `main`
-   - **Head repository:** `<tu-usuario>/angular-base` · **compare:** `taller-01/<tu-codigo>-<tu-apellido>`
+  - **Base repository:** `<repo-del-docente>/angular-base` · **base:** `main`
+  - **Head repository:** `<tu-usuario>/angular-base` · **compare:** `taller-01/<tu-codigo>-<tu-apellido>`
 4. Título del PR:
-   ```
+  ```
    Taller 01 - <Tu Nombre Completo> - <Código>
-   ```
+  ```
 5. Descripción del PR (plantilla mínima):
-   ```markdown
+  ```markdown
    ## Estudiante
    - Nombre: ...
    - Código: ...
@@ -525,7 +523,7 @@ git push origin taller-01/<tu-codigo>-<tu-apellido>
 
    ## Dificultades encontradas
    ...
-   ```
+  ```
 6. Clic en **"Create pull request"**.
 
 ### Paso 6 — Esperar revisión
@@ -536,19 +534,21 @@ El docente revisará tu PR. Si hay comentarios, responde en la misma conversaci�
 
 ## ✅ 6. Criterios de evaluación
 
-| Criterio                                                    | Peso |
-| ----------------------------------------------------------- | :--: |
-| Uso correcto de **String Interpolation**                    | 15%  |
-| Uso correcto de **Property Binding** (al menos 3 ejemplos)  | 15%  |
-| Uso correcto de **Event Binding** (al menos 3 ejemplos)     | 15%  |
-| Uso correcto de **Two-Way Binding** con `FormsModule`       | 15%  |
-| Uso de **signals** (Angular 21)                             | 10%  |
-| Organización del código y componente `ficha-estudiante`     | 10%  |
+
+| Criterio                                                            | Peso |
+| ------------------------------------------------------------------- | ---- |
+| Uso correcto de **String Interpolation**                            | 15%  |
+| Uso correcto de **Property Binding** (al menos 3 ejemplos)          | 15%  |
+| Uso correcto de **Event Binding** (al menos 3 ejemplos)             | 15%  |
+| Uso correcto de **Two-Way Binding** con `FormsModule`               | 15%  |
+| Uso de **signals** (Angular 21)                                     | 10%  |
+| Organización del código y componente `ficha-estudiante`             | 10%  |
 | Commit(s) claros, rama bien nombrada y **PR abierto correctamente** | 15%  |
-| Bonus (validaciones, `@if`, estilos)                        | +5%  |
+| Bonus (validaciones, `@if`, estilos)                                | +5%  |
+
 
 **Nota mínima aprobatoria: 3.0 / 5.0**
-**Fecha límite de entrega (PR abierto):** _a definir por el docente_.
+**Fecha límite de entrega (PR abierto):** *a definir por el docente*.
 
 ---
 
@@ -570,6 +570,6 @@ El docente revisará tu PR. Si hay comentarios, responde en la misma conversaci�
 
 ---
 
-> _"Dime y lo olvido, enséñame y lo recuerdo, involúcrame y lo aprendo."_ — Benjamin Franklin
+> *"Dime y lo olvido, enséñame y lo recuerdo, involúcrame y lo aprendo."* — Benjamin Franklin
 
 **¡Éxitos con tu primer Pull Request, futuro ingeniero Unipaz! 🚀**
